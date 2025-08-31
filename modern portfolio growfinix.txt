@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Modern Portfolio</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Vanta.js animated background (Waves effect example) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r121/three.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.waves.min.js"></script>
+</head>
+<body>
+  <div id="vanta-bg"></div>
+  <header>
+    <h1>My Portfolio</h1>
+    <button id="theme-toggle">Toggle Dark Mode</button>
+  </header>
+  <nav>
+    <a href="#about">About</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <main>
+    <section id="about">
+      <h2>About</h2>
+      <h2>I'm Thanmai Sai</h2>
+      <h3>Aspiring Frontend Developer</h3>
+      <p> I am a motivated and detail-oriented frontend developer with strong skills in HTML, CSS, JavaScript, and SQL. I enjoy building responsive, user-friendly interfaces and have a passion for creating engaging web experiences. I am always eager to learn new technologies and take on challenging projects to further enhance my expertise.</p>
+    </section>
+    <section id="skills">
+      <h2>Skills</h2>
+      <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+        <li>SQL</li>
+      </ul>
+    </section>
+    <section id="projects">
+      <h2>Projects</h2>
+
+	<h4> Modern Portfolio </h4>
+	<p>Developed a clean, responsive portfolio website showcasing skills, projects, and contact details with an intuitive navigation experience. Applied modern design and smooth scroll 	effects to provide an engaging user journey.</p>
+
+	<h4> Glass morphism Login Form </h4>
+	<p> Created a visually appealing glassmorphism styled login form featuring real-time validation and animated error messages for a polished, user-friendly authentication 	interface.</p>
+
+	<h4> Sticky Navbar With Scroll Animation </h4>
+	<p>Implemented a sticky navigation bar that highlights active links and adds a shadow effect on scroll, enhancing usability and maintaining site aesthetics across all devices.</p>
+
+	<h4> Count Down For Event </h4>
+	<p>Built an interactive countdown timer styled with Tailwind CSS that accurately updates days, hours, minutes, and seconds until a user-selected event date, with pause and resume 	controls.</p>
+
+	<h4> Responsive Card Component Collection  </h4>
+	<p>Crafted a collection of responsive, animated card components to display profiles, products, blog posts, and testimonials, enabling an organized and visually attractive 	presentation of content.</p>
+
+
+      
+    </section>
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>Email: sthanmai28@gmail.com</p>
+    </section>
+  </main>
+  <footer>
+    &copy; 2025 GARIGANTI.THANMAI SAI
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
+
+
+
+/* styles.css */
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f9f9f9;
+  color: #232323;
+  transition: background 0.5s, color 0.5s;
+}
+
+#vanta-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: -1;
+}
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: rgba(255,255,255,0.85);
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  background: #e0e0e0;
+  padding: 0.5rem;
+}
+
+main {
+  max-width: 800px;
+  margin: 2rem auto;
+  background: rgba(255,255,255,0.85);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  padding: 2rem;
+}
+
+button#theme-toggle {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 20px;
+  background-color: #232323;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.4s, color 0.4s;
+}
+
+button#theme-toggle:hover {
+  background-color: #034f84;
+}
+
+body.dark-mode {
+  background: #181820;
+  color: #f5f5f5;
+}
+
+body.dark-mode header,
+body.dark-mode main {
+  background: rgba(34,34,40,0.95);
+}
+
+body.dark-mode nav {
+  background: #232332;
+}
+
+body.dark-mode button#theme-toggle {
+  background-color: #f5f5f5;
+  color: #232323;
+}
+
+/* Accessibility: Ensure contrast (simple example) */
+a {
+  color: #034f84;
+}
+body.dark-mode a {
+  color: #f2e94e;
+}
+
+/* Responsive design example */
+@media (max-width: 600px) {
+  main {
+    padding: 1rem;
+  }
+  nav {
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+}
+
+
+
+// script.js
+
+// Dark mode with localStorage
+const toggleBtn = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Initialize theme from localStorage
+if (localStorage.getItem('theme') === 'dark') {
+  body.classList.add('dark-mode');
+}
+
+// Toggle dark mode
+toggleBtn.addEventListener('click', () => {
+  body.classList.toggle('dark-mode');
+  localStorage.setItem('theme', body.classList.contains('dark-mode') ? 'dark' : 'light');
+});
+
+// Initialize Vanta.js animated background
+if (window.VANTA) {
+  VANTA.WAVES({
+    el: "#vanta-bg",
+    color: 0x034f84,
+    shininess: 20,
+    waveHeight: 30,
+    waveSpeed: 1,
+    zoom: 0.7
+  });
+}
